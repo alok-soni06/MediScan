@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>MediScan</title>
+</head>
+
+<body class="bg-light" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div class="container py-5" style="max-width: 60% ;">
+
+        {% if messages %}
+        <div class="container py-5" style="max-width: 60%;">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+            {% endwith %}
+        </div>
+        {% endif %}
+
+            <div class="card shadow rounded-3">
+                <div class="card-body p-5">
+                    <header class="text-center">
+                        <h1 class="text-primary fw-bold ">MediScan</h1>
+                        <p class="text-secondary">Get your Medicine's Details in your chosen language</p>
+                    </header>
+
+                    <div class="col-md" id="main">
+                        <div class="card shadow-sm rounded-3 ">
+                            <div class="card-body p-5 ">
+                                <div class="ms-4 me-4">
+                                    {% if (context and context.success) %}
+                                    <div id="result">
+                                        {% if context.data.Something_else %}
+                                        {{ context.data.Something_else }}
+                                        {% else %}
+                                        <h3 class="text-primary">Results: {{ context.data.MedicineName }}</h3>
+                                        <p><strong>Primary Use:</strong> {{ context.data.primaryUse }}</p>
+                                        <p><strong>Side Effects:</strong> {{ context.data.sideEffects }}</p>
+                                        <p><strong>Warnings:</strong> {{ context.data.warnings }}</p>
+                                        <a href="/" class="btn btn-secondary mt-3">Search Another Medicine</a>
+                                        {% endif %}
+                                    </div>
+
+                                    {% else %}
+                                    <div id="main">
+                                        <div class="d-flex justify-content-around">
+                                            <nav class="nav nav-pills rounded-3 mb-3 mt-2 mx-auto bg-light">
+                                                <button class="nav-link me-2 active" id="Name">
+                                                    Analyze By Name
+                                                </button>
+                                                <button class="nav-link " id="Image">
+                                                    Analyze By Image
+                                                </button>
+                                            </nav>
+                                        </div>
+
+                                        <form action="/" method="post" id="TextForm">
+
+                                            <div class="mb-3">
+                                                <label for="prompt" class="form-label"></label>
+                                                <input type="text" id="prompt" name="prompt"
+                                                    class="form-control form-control"
+                                                    placeholder="Enter Medicine Name.(e.g Crocin)" required>
+                                            </div>
+
+                                            <label for="language" class="form-label">Choose Language</label>
+                                            <div class="d-flex gx-1 mb-3 mt-2">
+
+                                                <div class="me-3 w-25">
+                                                    <select name="language" id="language"
+                                                        class="form-select mb-2 border-primary">
+                                                        <option value="Hindi">Hindi</option>
+                                                        <option value="English">English</option>
+                                                        <option value="Hindlish">Hindlish</option>
+                                                    </select>
+                                                </div>
+                                                <div class="w-75">
+                                                    <button class="btn btn-primary w-100 " type="submit">Analyze
+                                                        Medicine</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <form action="" method="post" id="ImageForm" enctype="multipart/form-data"
+                                            style="display: none;">
+                                            <div class="mb-3">
+                                                <label for="prompt" class="form-label"></label>
+                                                <input type="file" id="photo" name="photo" class="form-control"
+                                                    accept="image/*" placeholder="Upload Photo of Medicine" required>
+                                            </div>
+
+                                            <label for="language" class="form-label">Choose Language</label>
+                                            <div class="d-flex gx-1 mb-3 mt-2">
+
+                                                <div class="me-3 w-25">
+                                                    <select name="language" id="language"
+                                                        class="form-select mb-2 border-primary">
+                                                        <option value="Hindi">Hindi</option>
+                                                        <option value="English">English</option>
+                                                        <option value="Hindlish">Hindlish</option>
+                                                    </select>
+                                                </div>
+                                                <div class="w-75">
+                                                    <button class="btn btn-primary w-100 ">Analyze Photo</button>
+                                                </div>
+
+                                            </div>
+                                        </form>
+                                    </div>
+                                    {% endif %}
+                                    <Strong>Disclamer:This tool is for practice/informational purposes only. Always
+                                        consult a doctor before taking any medication.</Strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const nameButton = document.getElementById("Name");
+        const imageButton = document.getElementById("Image");
+
+        nameButton.addEventListener("click", () => {
+            nameButton.classList.add("active");
+            imageButton.classList.remove("active");
+
+            document.getElementById("TextForm").style.display = "block";
+            document.getElementById("ImageForm").style.display = "none";
+        })
+
+        imageButton.addEventListener("click", () => {
+            nameButton.classList.remove("active");
+            imageButton.classList.add("active");
+
+            document.getElementById("TextForm").style.display = "none";
+            document.getElementById("ImageForm").style.display = "block";
+        })
+
+    })
+</script>
+
+</html>
