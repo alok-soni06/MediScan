@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, jsonify,json, flash
+from flask import Flask, render_template, request, json, flash
 from google import genai
 from google.genai import types # type: ignore
 from dotenv import load_dotenv # type: ignore
